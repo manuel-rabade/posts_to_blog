@@ -11,9 +11,15 @@ from modules.post import Post
 from modules.ai import AI
 
 # Categorize a post using AI
-def categorize(p, ai, apply=False, debug=False):
-    category, reason = ai.categorize(p)
-
+def categorize(p, ai, apply=False, debug=False, demo=False):
+    category, reason = ai.categorize(p, demo)
+    if demo:
+        print("-" * 100)
+        print("Categoria:")
+        print(category)
+        print("Justificacion:")
+        print(reason)
+        print("-" * 100)
     if apply:
         # Update tags and move post to category-specific folder
         p.metadata["tags"] = p.metadata.get("tags", [])
@@ -27,9 +33,13 @@ def categorize(p, ai, apply=False, debug=False):
         debug.writerow([ p.extra["id"], category, reason, p.body ])
 
 # Label a post using AI
-def label(p, ai, apply=False, debug=False):
-    metadata, error = ai.label(p)
-
+def label(p, ai, apply=False, debug=False, demo=False):
+    metadata, error = ai.label(p, demo)
+    if demo:
+        print("-" * 100)
+        print("Metadata:")
+        print(metadata)
+        print("-" * 100)
     if apply and not error:
         # Save metadata and rename post
         p.metadata = metadata
@@ -51,6 +61,7 @@ parser.add_argument("prompt", type=argparse.FileType("r"), help="AI prompt defin
 parser.add_argument("--sample", type=int, help="Number of posts to sample")
 parser.add_argument("--apply", action=argparse.BooleanOptionalAction, help="Apply changes")
 parser.add_argument("--csv", type=argparse.FileType("w"), help="CSV file for debug output")
+parser.add_argument("--demo", action=argparse.BooleanOptionalAction, help="Demo mode")
 args = parser.parse_args()
 
 # Load posts
@@ -84,7 +95,7 @@ process = locals()[prompt_def["type"]]
 
 # Process each post using the determined function
 for p in posts:
-    process(p, ai, apply=args.apply, debug=debug)
+    process(p, ai, apply=args.apply, debug=debug, demo=args.demo)
 
 # Show AI statistics
 ai.stats()

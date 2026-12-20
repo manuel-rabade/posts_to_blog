@@ -45,7 +45,7 @@ class AI():
         else:
             raise Exception(f"Unsupported AI engine: {self.config.engine["type"]}")
 
-    def categorize(self, post):
+    def categorize(self, post, demo=False):
         """
         Categorizes a given post using the configured AI engine and prompt.
 
@@ -65,6 +65,10 @@ class AI():
 
         # Prepare the prompt with the post body
         prompt = self.prepare(self.config.prompt["components"], post.body)
+        if demo:
+            print("-" * 100)
+            print("Prompt:")
+            print(prompt)
         res = self.engine.generate(prompt, self.config.prompt["params"])
 
         try:
@@ -86,12 +90,12 @@ class AI():
         # Validate the category
         if category not in self.config.prompt["categories"] or category == "error":
             print(f"Invalid category `{category}` for {post.extra["id"]}")
-            category = "invalid"
             reason = f"Invalid category: {category}\nAI reason: {reason}"
+            category = "invalid"
 
         return category, reason
 
-    def label(self, post):
+    def label(self, post, demo=False):
         """
         Labels a given post using the configured AI engine and prompt.
 
@@ -113,6 +117,10 @@ class AI():
         error = False
         replace = { "%TAGS%": self.config.prompt["tags"], "%SUBJECTS%": self.config.prompt["subjects"] }
         prompt = self.prepare(self.config.prompt["components"], post.body, replace=replace)
+        if demo:
+            print("-" * 100)
+            print("Prompt:")
+            print(prompt)
         res = self.engine.generate(prompt, self.config.prompt["params"])
 
         try:
