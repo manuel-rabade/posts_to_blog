@@ -13,7 +13,7 @@ $ poetry install
 Convert tweets into Hugo posts:
 
 ```bash
-$ poetry run python tweets_to_hugo.py archive/ posts/ --after 2020-01-01 --author "Your Name" --timezone "Mexico/General" \
+$ poetry run python tweets_to_hugo.py archive/ posts/ --after 2020-01-01 --author "Your Name" --timezone "America/Mexico_City" \
     --unsafe --csv threads.csv --username yourusername --tag twitter --origin "Original Tweet"
 ```
 
@@ -56,5 +56,5 @@ $ poetry run python curate_posts.py posts/cultura/ engines/bedrock.yaml prompts/
 ## TODO
 
 - [ ] Enhace README
-- [ ] Break down `tweets_to_hugo.py`
-- [ ] Retrofit Post class in `tweets_to_hugo.py`
+- [x] Break down `tweets_to_hugo.py`
+- [x] Retrofit Post class in `tweets_to_hugo.py`
