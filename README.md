@@ -29,6 +29,12 @@ Categorize posts using the Claude Sonnet model deployed on AWS Bedrock:
 $ poetry run python curate_posts.py posts/ engines/bedrock.yaml prompts/categorize.yaml --csv categories-claude-sonnet.csv --apply
 ```
 
+Preview a prompt on a random post: demo mode prints the prompt sent to the AI and the parsed response. Without `--apply` no posts are modified:
+
+```bash
+$ poetry run python curate_posts.py posts/ engines/bedrock.yaml prompts/categorize.yaml --sample 1 --demo
+```
+
 Applies category fixes and manages drafts based on a CSV file:
 
 ```bash
